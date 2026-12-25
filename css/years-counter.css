@@ -1,0 +1,56 @@
+/* =====================================================================
+   ORIGINAL YEARS COUNTER — STYLES (copied verbatim from the previous project).
+   The rules below the "ORIGINAL RULES" line are byte-for-byte the old ones.
+   Only the variable block (values copied from the old :root) and the wrapper
+   layout (replacing the old .scene section) were added so the counter looks
+   exactly as before inside the new Christmas theme. DO NOT EDIT.
+   ===================================================================== */
+
+/* the old project's variables, scoped to the counter so it keeps its original colours */
+#years-counter-original{
+  --glass:rgba(255,255,255,0.06);
+  --glass-border:rgba(255,255,255,0.14);
+  --teal-soft:#9fe8dc;
+  --text-dim:#a9c2bb;
+  --cream:#f6f0e4;
+  --ease:cubic-bezier(.22,.61,.36,1);
+  font-family:'Inter',sans-serif;
+  color:#eaf3ef;
+}
+/* wrapper layout (replaces the old ".scene" section: centred column) */
+.years-counter-stage{
+  display:flex; align-items:center; justify-content:center; flex-direction:column; text-align:center;
+  padding:6px 8px 4px; width:100%;
+}
+.years-counter-stage h2{font-family:'Playfair Display',serif;}
+
+/* ===================== ORIGINAL RULES (verbatim) ===================== */
+.glass{
+  background:var(--glass);
+  border:1px solid var(--glass-border);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  border-radius:20px;
+  box-shadow:0 8px 40px rgba(0,0,0,.35);
+}
+
+.reveal{opacity:0; transform:translateY(36px); transition:opacity 1s var(--ease), transform 1s var(--ease);}
+.reveal.in{opacity:1; transform:translateY(0);}
+.eyebrow{
+  font-size:11.5px; letter-spacing:.22em; text-transform:uppercase;
+  color:var(--teal-soft); margin-bottom:14px; opacity:.85;
+}
+
+/* ---- counter ---- */
+.counter-grid{
+  display:grid; grid-template-columns:repeat(3,1fr); gap:16px;
+  max-width:520px; width:100%; margin-top:18px;
+}
+@media(min-width:560px){.counter-grid{grid-template-columns:repeat(6,1fr);}}
+.counter-cell{
+  padding:18px 8px; border-radius:14px;
+  display:flex; flex-direction:column; align-items:center; gap:6px;
+}
+.counter-num{font-family:'Playfair Display',serif; font-size:clamp(22px,4vw,30px); color:var(--teal-soft); font-variant-numeric:tabular-nums;}
+.counter-label{font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--text-dim);}
+
