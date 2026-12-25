@@ -1,0 +1,32 @@
+/* responsive.css — laptop, tablet, mobile, short screens */
+@media (max-width:900px){
+  .map-node{width:112px}.node-medal{width:72px;height:72px}.node-medal svg{width:36px;height:36px}.map-node{transform:translate(-50%,-36px)}.node-label{font-size:12.5px}
+  .cal-grid{grid-template-columns:repeat(5,1fr)}
+  .env-row{grid-template-columns:repeat(2,1fr);max-width:560px}
+}
+@media (max-width:720px){
+  .map-world{height:760px;max-width:440px}
+  .map-path-wide{display:none}.map-path-tall{display:block}
+  .map-node{left:calc(var(--mx)*1%);top:calc(var(--my)*1%);width:140px}
+}
+@media (max-width:560px){
+  .stage{padding-left:12px;padding-right:12px}
+  .stage-inner{gap:14px}
+  .cal-board{padding:40px 14px 24px;border-radius:20px}
+  .cal-grid{grid-template-columns:repeat(4,1fr);gap:28px 12px}
+  .door-num{font-size:22px}
+  #vol{width:52px}
+  .progress{gap:0;padding:4px 6px}.dot{width:19px}
+  .env-row{gap:18px}.env-title{font-size:14px}
+  .reveal-text{font-size:17px}
+  .message-text{font-size:16.5px;line-height:1.85}
+  #nav-back .nav-text,#nav-map .nav-text{display:none}
+  .world-moon{width:48px;height:48px;top:11%}
+  .tree-wrap{width:min(100%,46vh)}.globe-wrap{width:min(100%,48vh)}
+}
+@media (max-width:360px){.audio-ctl #vol{display:none}.audio-ctl{padding-right:4px}}
+@media (max-height:560px) and (min-width:600px){
+  .gate-svg{height:36vh}.brand{font-size:38px}.brand-sub{display:none}
+  .tree-wrap{width:300px}.globe-wrap{width:300px}
+  .message-panel{height:calc(100dvh - 150px);min-height:220px}
+}

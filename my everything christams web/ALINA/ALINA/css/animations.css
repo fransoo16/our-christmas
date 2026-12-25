@@ -1,0 +1,27 @@
+/* animations.css — keyframes, shared motion, reduced-motion support */
+@keyframes twinkle{50%{opacity:.25}}
+@keyframes sway{0%,100%{transform:rotate(var(--tilt))}50%{transform:rotate(calc(var(--tilt)*-1))}}
+@keyframes shake{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+@keyframes rise{from{opacity:0;transform:translateY(22px) scale(.96)}}
+@keyframes msgIn{from{opacity:0;filter:blur(8px);letter-spacing:.04em}}
+@keyframes pop{from{opacity:0;transform:scale(.2) translateY(20px)}}
+@keyframes spark{from{opacity:1;transform:translate(-50%,-50%) scale(var(--s))}to{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.1)}}
+@keyframes swing{20%{transform:rotate(22deg)}45%{transform:rotate(-16deg)}70%{transform:rotate(8deg)}}
+@keyframes ping{0%{transform:scale(.3);opacity:0}30%{opacity:.8}100%{transform:scale(1.35);opacity:0}}
+@keyframes wobble{20%{transform:rotate(-4deg)}40%{transform:rotate(3.5deg)}60%{transform:rotate(-2deg)}80%{transform:rotate(1deg)}}
+@keyframes blaze{0%,100%{filter:brightness(1)}25%,65%{filter:brightness(1.55) drop-shadow(0 0 24px #ffd86b)}45%{filter:brightness(1.1)}}
+@keyframes medal{50%{box-shadow:0 0 36px 10px rgba(246,220,162,.75)}}
+@keyframes flow{to{stroke-dashoffset:-64}}
+.world-stars i{animation:twinkle 4s ease-in-out infinite}
+.fairy,.bulb,.lamp,.gstar{animation:twinkle 2.4s ease-in-out infinite}
+.bulb.b1{animation-delay:.8s}.bulb.b2{animation-delay:1.6s}
+.path-glow{animation:flow 3s linear infinite}
+.map-node.next .node-medal{animation:medal 2s ease-in-out infinite}
+.map-node.nope,.gate-field.shake,.code-input.shake{animation:shake .45s}
+.door{animation:sway 6s ease-in-out var(--delay) infinite}
+.door.open{animation:none}
+.orn.swing .orn-swing{animation:swing 1s var(--soft)}
+.tree-svg.lighting{animation:blaze 4s ease-in-out}
+.globe-wrap.shaking .globe-svg{animation:wobble .8s}
+.spark{position:fixed;z-index:65;width:11px;height:11px;pointer-events:none;background:#ffe9a8;clip-path:polygon(50% 0,64% 36%,100% 50%,64% 64%,50% 100%,36% 64%,0 50%,36% 36%);animation:spark .85s ease-out forwards}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}}

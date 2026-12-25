@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#06211a">
+<title>ALINA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/sections.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/years-counter.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="in-entrance">
+
+<!-- ========== Living background (shared by every stage) ========== -->
+<div class="world" aria-hidden="true">
+  <div class="world-sky"></div>
+  <div class="world-stars" id="world-stars"></div>
+  <div class="world-moon"></div>
+  <svg class="world-forest far" id="forest-far" viewBox="0 0 1600 320" preserveAspectRatio="xMidYMax slice"></svg>
+  <svg class="world-forest near" id="forest-near" viewBox="0 0 1600 320" preserveAspectRatio="xMidYMax slice"></svg>
+  <div class="world-ground"></div>
+</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="pine" viewBox="0 0 60 100">
+      <path d="M30 2 L45 32 H37 L51 60 H42 L58 90 H2 L18 60 H9 L23 32 H15 Z"/>
+      <rect x="26" y="88" width="8" height="12"/>
+    </symbol>
+  </defs>
+</svg>
+<canvas id="snow-canvas" aria-hidden="true"></canvas>
+<div id="veil" aria-hidden="true"></div>
+
+<!-- ========== HUD: progress + audio ========== -->
+<header id="hud" class="hud" hidden>
+  <ol class="progress" id="progress" aria-label="Journey progress"></ol>
+  <div class="audio-ctl" id="audio-ctl">
+    <button type="button" id="btn-mute" class="icon-btn" aria-label="Mute music" aria-pressed="false">
+      <svg class="ico-on" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+      <svg class="ico-off" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>
+    </button>
+    <input type="range" id="vol" min="0" max="100" step="1" value="50" aria-label="Music volume">
+  </div>
+</header>
+
+<main id="app">
+
+  <!-- ============ SECTION 1 — THE SECRET CHRISTMAS ENTRANCE ============ -->
+  <section class="stage stage-entrance active" id="stage-0" data-id="entrance" aria-label="The secret Christmas entrance">
+    <div class="stage-inner">
+      <div class="brand-block">
+        <h1 class="brand">ALINA</h1>
+        <p class="brand-sub">a Christmas journey</p>
+      </div>
+      <svg class="gate-svg" id="gate-svg" viewBox="0 0 400 430" role="img" aria-label="A glowing Christmas gate in a snowy forest">
+        <defs>
+          <radialGradient id="gLight" cx="50%" cy="55%" r="55%"><stop offset="0" stop-color="#fff6d6"/><stop offset=".45" stop-color="#f3c767" stop-opacity=".9"/><stop offset="1" stop-color="#f3c767" stop-opacity="0"/></radialGradient>
+          <linearGradient id="gWood" x1="0" x2="1"><stop offset="0" stop-color="#1d5e46"/><stop offset="1" stop-color="#0b3024"/></linearGradient>
+          <linearGradient id="gStone" x1="0" x2="1"><stop offset="0" stop-color="#2f3a58"/><stop offset="1" stop-color="#161c32"/></linearGradient>
+          <radialGradient id="lampGlow"><stop offset="0" stop-color="#ffe9a8"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient>
+          <clipPath id="archClip"><path d="M68 424 V212 Q68 46 200 46 Q332 46 332 212 V424 Z"/></clipPath>
+        </defs>
+        <ellipse cx="200" cy="420" rx="196" ry="16" fill="#e9f1ff" opacity=".92"/>
+        <path d="M148 432 Q200 388 252 432 Z" fill="#dce8fb" opacity=".85"/>
+        <g clip-path="url(#archClip)"><ellipse class="gate-light" cx="200" cy="270" rx="150" ry="200" fill="url(#gLight)"/></g>
+        <!-- stone pillars + lanterns -->
+        <g>
+          <rect x="22" y="134" width="46" height="290" rx="4" fill="url(#gStone)"/>
+          <rect x="15" y="124" width="60" height="16" rx="4" fill="#eaf2ff"/>
+          <circle class="lamp" cx="45" cy="106" r="26" fill="url(#lampGlow)"/>
+          <rect x="36" y="94" width="18" height="26" rx="4" fill="#f3c767"/>
+        </g>
+        <g>
+          <rect x="332" y="134" width="46" height="290" rx="4" fill="url(#gStone)"/>
+          <rect x="325" y="124" width="60" height="16" rx="4" fill="#eaf2ff"/>
+          <circle class="lamp" cx="355" cy="106" r="26" fill="url(#lampGlow)"/>
+          <rect x="346" y="94" width="18" height="26" rx="4" fill="#f3c767"/>
+        </g>
+        <path id="gate-arch" d="M64 214 Q64 40 200 40 Q336 40 336 214" fill="none" stroke="#e9b95a" stroke-width="7" stroke-linecap="round"/>
+        <g id="fairy-lights"></g>
+        <!-- gate doors -->
+        <g id="gate-left" style="transform-origin:68px 235px">
+          <path d="M68 424 V212 Q68 46 200 46 V424 Z" fill="url(#gWood)" stroke="#e9b95a" stroke-width="2.5"/>
+          <path d="M104 424V118M138 424V76M170 424V52" stroke="#e9b95a" stroke-opacity=".5" stroke-width="3"/>
+          <circle cx="188" cy="262" r="6" fill="#e9b95a"/>
+        </g>
+        <g id="gate-right" style="transform-origin:332px 235px">
+          <path d="M332 424 V212 Q332 46 200 46 V424 Z" fill="url(#gWood)" stroke="#e9b95a" stroke-width="2.5"/>
+          <path d="M296 424V118M262 424V76M230 424V52" stroke="#e9b95a" stroke-opacity=".5" stroke-width="3"/>
+          <circle cx="212" cy="262" r="6" fill="#e9b95a"/>
+        </g>
+        <g class="wreath" transform="translate(200 56)">
+          <circle r="22" fill="none" stroke="#1f7a4d" stroke-width="10"/>
+          <circle r="22" fill="none" stroke="#35b077" stroke-width="3" stroke-dasharray="3 5"/>
+          <circle cx="-15" cy="-14" r="3.6" fill="#c1213f"/><circle cx="16" cy="-12" r="3.6" fill="#c1213f"/><circle cx="0" cy="-23" r="3.6" fill="#c1213f"/>
+          <path d="M0 20 L-12 34 L0 27 L12 34 Z" fill="#7b1630"/>
+        </g>
+      </svg>
+      <form class="gate-form" id="gate-form" autocomplete="off" novalidate>
+        <label class="sr-only" for="gate-input">Secret password</label>
+        <div class="gate-field" id="gate-field">
+          <input id="gate-input" name="secret" type="password" placeholder="whisper the secret" autocomplete="off" autocapitalize="off" spellcheck="false">
+          <button type="submit" class="btn btn-gold">Open the gate</button>
+        </div>
+        <p class="gate-msg" id="gate-msg" role="alert"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 2 — THE CHRISTMAS JOURNEY BEGINS ============ -->
+  <section class="stage" id="stage-1" data-id="map" aria-label="The Christmas journey begins">
+    <div class="stage-inner map-inner">
+      <header class="stage-head">
+        <h2>The Christmas Journey Begins</h2>
+        <p class="lede">Follow the glowing path. Every stop opens when you reach it.</p>
+        <button type="button" class="btn btn-gold btn-start" id="btn-start">Start Journey ✦</button>
+      </header>
+      <div class="map-world" id="map-world">
+        <svg class="map-path map-path-wide" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <path class="path-base" d="M10 68 C19 68 19 32 28 32 S37 66 46 66 S55 30 64 30 S72 64 80 64 S85 26 90 26"/>
+          <path class="path-glow" d="M10 68 C19 68 19 32 28 32 S37 66 46 66 S55 30 64 30 S72 64 80 64 S85 26 90 26"/>
+        </svg>
+        <svg class="map-path map-path-tall" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <path class="path-base" d="M28 8 C28 16 72 16 72 24 S28 34 28 42 S72 50 72 58 S28 67 28 75 S72 83 72 91"/>
+          <path class="path-glow" d="M28 8 C28 16 72 16 72 24 S28 34 28 42 S72 50 72 58 S28 67 28 75 S72 83 72 91"/>
+        </svg>
+
+        <button type="button" class="map-node" data-stage="2" data-id="calendar" style="--x:10;--y:68;--mx:28;--my:8">
+          <span class="node-medal"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="10" width="32" height="30" rx="4"/><path d="M8 20h32M18 6v8M30 6v8"/><circle cx="17" cy="29" r="1.6"/><circle cx="24" cy="29" r="1.6"/><circle cx="31" cy="29" r="1.6"/></svg><i class="node-badge"></i></span>
+          <span class="node-label">The Christmas Calendar</span><span class="node-meta"></span>
+        </button>
+        <button type="button" class="map-node" data-stage="3" data-id="tree" style="--x:28;--y:32;--mx:72;--my:24">
+          <span class="node-medal"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5l2.2 4.4 4.8.7-3.5 3.4.8 4.8L24 16l-4.3 2.3.8-4.8L17 10.1l4.8-.7z"/><path d="M24 20l9 12h-5l8 9H12l8-9h-5z"/><path d="M24 41v4"/></svg><i class="node-badge"></i></span>
+          <span class="node-label">Our Christmas Tree</span><span class="node-meta"></span>
+        </button>
+        <button type="button" class="map-node" data-stage="4" data-id="letters" style="--x:46;--y:66;--mx:28;--my:42">
+          <span class="node-medal"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="12" width="36" height="26" rx="3"/><path d="M6 14l18 14 18-14"/></svg><i class="node-badge"></i></span>
+          <span class="node-label">Letters from the Heart</span><span class="node-meta"></span>
+        </button>
+        <button type="button" class="map-node" data-stage="5" data-id="globe" style="--x:64;--y:30;--mx:72;--my:58">
+          <span class="node-medal"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="20" r="14"/><path d="M13 38h22l-3-7H16z"/><path d="M19 22l3-4 3 4M24 26v0" /><circle cx="20" cy="14" r=".8"/><circle cx="29" cy="16" r=".8"/></svg><i class="node-badge"></i></span>
+          <span class="node-label">A Little Christmas World</span><span class="node-meta"></span>
+        </button>
+        <button type="button" class="map-node" data-stage="6" data-id="counter" style="--x:80;--y:64;--mx:28;--my:75">
+          <span class="node-medal"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 7h18M15 41h18M17 7c0 9 14 11 14 17s-14 8-14 17M31 7c0 9-14 11-14 17s14 8 14 17"/></svg><i class="node-badge"></i></span>
+          <span class="node-label">Years Counter</span><span class="node-meta"></span>
+        </button>
+        <button type="button" class="map-node" data-stage="7" data-id="final" style="--x:90;--y:26;--mx:72;--my:91">
+          <span class="node-medal"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="21" width="32" height="19" rx="2"/><rect x="6" y="14" width="36" height="8" rx="2"/><path d="M24 14v26M24 14c-3-8-12-7-10-2.5S24 14 24 14zM24 14c3-8 12-7 10-2.5S24 14 24 14z"/></svg><i class="node-badge"></i></span>
+          <span class="node-label">The Final Surprise</span><span class="node-meta"></span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 3 — THE CHRISTMAS CALENDAR ============ -->
+  <section class="stage" id="stage-2" data-id="calendar" aria-label="The Christmas calendar">
+    <div class="stage-inner">
+      <header class="stage-head">
+        <h2>The Christmas Calendar</h2>
+        <p class="lede"><span id="cal-count">0</span> / 28 doors opened</p>
+      </header>
+      <div class="cal-board">
+        <div class="cal-grid" id="cal-grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 4 — OUR CHRISTMAS TREE ============ -->
+  <section class="stage" id="stage-3" data-id="tree" aria-label="Our Christmas tree">
+    <div class="stage-inner">
+      <header class="stage-head">
+        <h2>Our Christmas Tree</h2>
+        <p class="lede">Touch the ornaments. <span id="tree-count">0</span> / 9 found</p>
+      </header>
+      <div class="tree-wrap" id="tree-root"></div>
+      <div class="reveal-card" id="tree-card" aria-live="polite"><p class="reveal-text" id="tree-text"></p></div>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 5 — LETTERS FROM THE HEART ============ -->
+  <section class="stage" id="stage-4" data-id="letters" aria-label="Letters from the heart">
+    <div class="stage-inner">
+      <header class="stage-head">
+        <h2>Letters from the Heart</h2>
+        <p class="lede">Choose an envelope.</p>
+      </header>
+      <div class="env-row" id="env-row"></div>
+    </div>
+    <div class="letter-reader" id="letter-reader" role="dialog" aria-modal="true" aria-labelledby="reader-title" aria-hidden="true">
+      <article class="paper" id="paper">
+        <h3 id="reader-title"></h3>
+        <div class="paper-body" id="reader-body"></div>
+        <div class="paper-actions">
+          <button type="button" class="btn btn-ghost btn-sm" id="reader-skip">Show all</button>
+          <button type="button" class="btn btn-gold btn-sm" id="reader-close">Close letter</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 6 — A LITTLE CHRISTMAS WORLD ============ -->
+  <section class="stage" id="stage-5" data-id="globe" aria-label="A little Christmas world">
+    <div class="stage-inner">
+      <header class="stage-head">
+        <h2>A Little Christmas World</h2>
+        <p class="lede">Shake the globe, then look closely. <span id="globe-count">0</span> / 5 found</p>
+      </header>
+      <div class="globe-wrap" id="globe-wrap"></div>
+      <div class="reveal-card" id="globe-card" aria-live="polite"><p class="reveal-text" id="globe-text"></p></div>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 7 — YEARS COUNTER (original, untouched) ============ -->
+  <section class="stage" id="stage-6" data-id="counter" aria-label="Years counter">
+    <div class="stage-inner counter-stage">
+      <svg class="garland" viewBox="0 0 400 40" aria-hidden="true"><path d="M0 6 Q50 38 100 6 T200 6 T300 6 T400 6" fill="none" stroke="#1f7a4d" stroke-width="5" stroke-linecap="round"/><g class="garland-bulbs"><circle cx="50" cy="24" r="4.5" fill="#e9b95a"/><circle cx="150" cy="24" r="4.5" fill="#c1213f"/><circle cx="250" cy="24" r="4.5" fill="#e9b95a"/><circle cx="350" cy="24" r="4.5" fill="#c1213f"/></g></svg>
+      <h2 class="counter-title">Years Counter</h2>
+      <div id="years-counter-original" class="years-counter-stage">
+    <p class="eyebrow reveal">Since 30 · 12 · 2024</p>
+    <h2 class="reveal" style="font-weight:500;font-size:clamp(20px,3.4vw,28px);color:var(--cream);margin-bottom:6px;">Every second counts, with you</h2>
+    <div class="counter-grid reveal">
+      <div class="counter-cell glass"><span class="counter-num" id="c-years">0</span><span class="counter-label">Years</span></div>
+      <div class="counter-cell glass"><span class="counter-num" id="c-months">0</span><span class="counter-label">Months</span></div>
+      <div class="counter-cell glass"><span class="counter-num" id="c-days">0</span><span class="counter-label">Days</span></div>
+      <div class="counter-cell glass"><span class="counter-num" id="c-hours">0</span><span class="counter-label">Hours</span></div>
+      <div class="counter-cell glass"><span class="counter-num" id="c-mins">0</span><span class="counter-label">Minutes</span></div>
+      <div class="counter-cell glass"><span class="counter-num" id="c-secs">0</span><span class="counter-label">Seconds</span></div>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 8 — THE FINAL SURPRISE ============ -->
+  <section class="stage" id="stage-7" data-id="final" aria-label="The final surprise">
+    <div class="stage-inner final-inner">
+      <div class="gift" id="gift" role="button" tabindex="0" aria-label="Open the gift">
+        <div class="gift-beam" aria-hidden="true"></div>
+        <div class="gift-halo" aria-hidden="true"></div>
+        <div class="gift-lid"><span class="bow bow-l"></span><span class="bow bow-r"></span><span class="knot"></span></div>
+        <div class="gift-box"><span class="ribbon-v"></span></div>
+        <p class="gift-hint" id="gift-hint">tap the gift</p>
+      </div>
+      <article class="message-panel" id="final-panel" aria-live="polite" hidden>
+        <div class="message-text" id="final-text"></div>
+        <div class="message-actions">
+          <button type="button" class="btn btn-ghost btn-sm" id="final-skip">Show all</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="final-again" hidden>Read again</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+</main>
+
+<nav id="journey-nav" class="journey-nav" aria-label="Journey navigation" hidden>
+  <button type="button" class="btn btn-ghost" id="nav-back">‹ <span class="nav-text">Back</span></button>
+  <button type="button" class="btn btn-ghost" id="nav-map" aria-label="Journey map">✦ <span class="nav-text">Map</span></button>
+  <button type="button" class="btn btn-gold" id="nav-next"><span class="nav-text" id="nav-next-text">Next</span> ›</button>
+</nav>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div id="modal-root"></div>
+
+<!-- Content (edit these files to change wording) -->
+<script src="js/messages.js"></script>
+<script src="js/final-message.js"></script>
+<script src="js/letters-content.js"></script>
+<!-- Core -->
+<script src="js/storage.js"></script>
+<script src="js/audio-manager.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/snow-fx.js"></script>
+<script src="js/navigation.js"></script>
+<!-- Experiences -->
+<script src="js/entrance.js"></script>
+<script src="js/calendar.js"></script>
+<script src="js/christmas-tree.js"></script>
+<script src="js/letters.js"></script>
+<script src="js/snow-globe.js"></script>
+<script src="js/final-surprise.js"></script>
+<!-- ORIGINAL Years Counter from the previous project (verbatim, unchanged) -->
+<script src="js/years-counter/years-counter.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
